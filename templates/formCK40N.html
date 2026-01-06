@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DATOS CK40N</title>
+
+    <!-- Fuentes externas -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        
+body {
+    font-family: 'Inter', 'Hanken Grotesk', sans-serif;
+    font-weight: 400;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #2c3e50 0%, #3498db 50%, #2980b9 100%);
+    min-height: 100vh;
+    position: relative;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grain" width="100" height="100" patternUnits="userSpaceOnUse"><circle cx="25" cy="25" r="1" fill="%23ffffff" opacity="0.05"/><circle cx="75" cy="75" r="1" fill="%23ffffff" opacity="0.05"/><circle cx="50" cy="10" r="0.5" fill="%23ffffff" opacity="0.03"/><circle cx="10" cy="60" r="0.5" fill="%23ffffff" opacity="0.03"/><circle cx="90" cy="40" r="0.5" fill="%23ffffff" opacity="0.03"/></pattern></defs><rect width="100" height="100" fill="url(%23grain)"/></svg>') repeat;
+    pointer-events: none;
+    z-index: -1;
+}
+
+.header {
+    background: linear-gradient(135deg, #34495e 0%, #2c3e50 100%);
+    padding: 20px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+    position: sticky;
+    top: 0;
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    z-index: 1000;
+}
+.header .logo{
+    width: 140px;
+    padding-right: 25px;
+    filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.1));
+}
+.header nav {
+    display: flex;
+    gap: 30px;
+}
+.header nav a {
+    color: white;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    font-weight: 500;
+    padding: 8px 16px;
+    border-radius: 20px;
+    position: relative;
+    overflow: hidden;
+}
+.header nav a::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+    transition: left 0.5s;
+}
+.header nav a:hover::before {
+    left: 100%;
+}
+.header nav a:hover {
+    background: rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+        .form-container {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 24px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.12), 0 6px 20px rgba(0, 0, 0, 0.08);
+            width: 100%;
+            max-width: 380px;
+            margin: 20px auto;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease-out;
+        }
+        
+        .form-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #3498db, #2980b9, #34495e);
+            background-size: 200% 100%;
+            animation: gradientShift 3s ease-in-out infinite;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+
+        .form-container h2 {
+            text-align: center;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 20px;
+            font-size: 22px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        
+        .form-container h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(90deg, #2980b9, #34495e);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 16px;
+            position: relative;
+        }
+
+        .form-group label {
+            display: block;
+            color: #4a5568;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+        }
+        
+        .form-group label::before {
+            content: '';
+            position: absolute;
+            left: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 12px;
+            height: 2px;
+            background: linear-gradient(90deg, #2980b9, #34495e);
+            border-radius: 1px;
+        }
+
+        .form-group input[type="text"],
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e2e8f0;
+            border-radius: 10px;
+            font-size: 14px;
+            color: #2d3748;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            font-family: inherit;
+        }
+        
+        .form-group input[type="text"]:hover,
+        .form-group select:hover,
+        .form-group textarea:hover {
+            border-color: #cbd5e0;
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .form-group input[type="text"]:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #3498db;
+            outline: none;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.15), 0 0 0 3px rgba(52, 152, 219, 0.1);
+            background: rgba(255, 255, 255, 0.95);
+        }
+
+        .form-group textarea {
+            height: 80px;
+            resize: vertical;
+            min-height: 60px;
+            max-height: 150px;
+        }
+
+        .form-group input[type="button"] {
+            background: linear-gradient(135deg, #3498db 0%, #2980b9 100%);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+        
+        .form-group input[type="button"]::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+        
+        .form-group input[type="button"]:hover::before {
+            left: 100%;
+        }
+
+        .form-group input[type="button"]:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(52, 152, 219, 0.4);
+            background: linear-gradient(135deg, #2980b9 0%, #34495e 100%);
+        }
+        
+        .form-group input[type="button"]:active {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 15px rgba(52, 152, 219, 0.3);
+        }
+
+        .modal,
+        .progress-modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            animation: fadeIn 0.3s ease-out;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content,
+        .progress-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            margin: 15% auto;
+            padding: 32px;
+            border-radius: 20px;
+            width: 80%;
+            max-width: 400px;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: modalSlideIn 0.4s ease-out;
+        }
+        
+        @keyframes modalSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-20px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .modal-content h3,
+        .progress-content h3 {
+            margin: 0 0 20px 0;
+            font-size: 20px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .modal-content button {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            margin: 10px 8px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            box-shadow: 0 4px 15px rgba(76, 175, 80, 0.3);
+        }
+
+        .modal-content button.cancel {
+            background: linear-gradient(135deg, #f44336, #e53935);
+            box-shadow: 0 4px 15px rgba(244, 67, 54, 0.3);
+        }
+
+        .modal-content button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(76, 175, 80, 0.4);
+            background: linear-gradient(135deg, #45a049, #4CAF50);
+        }
+
+        .modal-content button.cancel:hover {
+            background: linear-gradient(135deg, #e53935, #f44336);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(244, 67, 54, 0.4);
+        }
+
+        .progress-bar-container {
+            background: rgba(240, 240, 240, 0.8);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-top: 24px;
+            box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .progress-bar {
+            width: 0;
+            height: 20px;
+            background: linear-gradient(90deg, #3498db, #2980b9);
+            transition: width 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            right: 0;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            animation: progressShine 2s infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @media (max-width: 600px) {
+            .form-container {
+                padding: 20px;
+                margin: 15px;
+                border-radius: 16px;
+                max-width: none;
+            }
+
+            .form-container h2 {
+                font-size: 20px;
+                margin-bottom: 16px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-group input[type="button"] {
+                padding: 10px 20px;
+                font-size: 13px;
+            }
+            
+            .form-group input[type="text"],
+            .form-group select,
+            .form-group textarea {
+                padding: 10px 14px;
+                font-size: 14px;
+            }
+
+            .header {
+                padding: 12px 16px;
+            }
+
+            .header .logo {
+                width: 110px;
+            }
+
+            .header nav {
+                gap: 12px;
+            }
+
+            .header nav a {
+                font-size: 13px;
+                padding: 5px 10px;
+            }
+            
+            .modal-content,
+            .progress-content {
+                margin: 8% auto;
+                padding: 20px;
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Cabecera -->
+    <header class="header">
+        <nav>
+            <a href="https://acortar.link/mLjjt5" target="_blank" rel="noopener noreferrer">Manual de Usuario</a>
+        </nav>
+    </header>
+
+    <div class="form-container">
+        <h2>DATOS CK40N</h2>
+        <form id="ticketForm">
+            <div class="form-group">
+                <li for="ticket">Numero del Ticket</li>
+                <input type="text" id="ticket" name="ticket" required>
+            </div>
+            <div class="form-group">
+                <li for="referencias">Referencias a calcular</li>
+                <textarea id="referencias" name="referencias" placeholder="Pega las referencias aqui..." required></textarea>
+            </div>
+            <div class="form-group">
+                <li for="centro">Centro</li>
+                <select id="centro" name="centro" required>
+                    <option value="1000">1000</option>
+                    <option value="3000">3000</option>
+                    <option value="1000y3000">1000 y 3000</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <input type="button" value="Enviar" onclick="confirmAndSendData()">
+            </div>
+        </form>
+    </div>
+
+
+    <!-- Modal de confirmación -->
+    <div id="confirmModal" class="modal">
+        <div class="modal-content">
+            <h3>CONFIRME QUE QUIERE ENVIAR LA INFORMACION</h3>
+            <button id="confirmYes">ENVIAR</button>
+            <button id="confirmNo" class="cancel">CANCELAR</button>
+        </div>
+    </div>
+
+    <!-- Modal de progreso -->
+    <div id="progressModal" class="progress-modal">
+        <div class="progress-content">
+            <h3>Procesando...</h3>
+            <div class="progress-bar-container">
+                <div class="progress-bar" id="progressBar"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de éxito -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h3>EXITOSO</h3>
+            <button onclick="closeSuccessModal()">Aceptar</button>
+        </div>
+    </div>
+
+    <!-- Modal de error -->
+    <div id="errorModal" class="modal">
+        <div class="modal-content">
+            <h3>No se pudo procesar correctamente</h3>
+            <button onclick="closeErrorModal()" style="background-color: #e53935;">Aceptar</button>
+        </div>
+    </div>
+
+    <script>
+        function confirmAndSendData() {
+            // Mostrar el modal de confirmación
+            document.getElementById('confirmModal').style.display = 'flex';
+    
+            // Manejar el clic en "Sí"
+            document.getElementById('confirmYes').onclick = async function() {
+                closeModal();
+                showProgressModal();
+                await sendFormData();
+            };
+    
+            // Manejar el clic en "No"
+            document.getElementById('confirmNo').onclick = function() {
+                closeModal();
+            };
+        }
+    
+        function closeModal() {
+            document.getElementById('confirmModal').style.display = 'none';
+        }
+    
+        function showProgressModal() {
+            // Mostrar el modal de progreso
+            document.getElementById('progressModal').style.display = 'flex';
+    
+            // Inicializar la barra de progreso en 0%
+            updateProgressBar(0);
+        }
+    
+        function updateProgressBar(percentage) {
+            document.getElementById('progressBar').style.width = percentage + '%';
+        }
+    
+        function closeProgressModal() {
+            document.getElementById('progressModal').style.display = 'none';
+        }
+
+        function openSuccessModal() {
+            document.getElementById('successModal').style.display = 'flex';
+        }
+
+        function closeSuccessModal() {
+            document.getElementById('successModal').style.display = 'none';
+        }
+
+        function openErrorModal() {
+            document.getElementById('errorModal').style.display = 'flex';
+        }
+
+        function closeErrorModal() {
+            document.getElementById('errorModal').style.display = 'none';
+        }
+    
+        async function sendFormData() {
+            // Obtener los datos del formulario
+            const ticket = document.getElementById('ticket').value;
+            const centroSelect = document.getElementById('centro');
+            let centro = [];
+    
+            // Procesar la selección del campo "Centro"
+            const selectedValue = centroSelect.value;
+            if (selectedValue === '1000y3000') {
+                centro = ['1000', '3000'];
+            } else if (selectedValue === '1000') {
+                centro = ['1000'];
+            } else if (selectedValue === '3000') {
+                centro = ['3000'];
+            }
+    
+            // Procesar las referencias en líneas
+            const referencias = document.getElementById('referencias').value.split('\n').map(line => line.trim()).filter(line => line !== '');
+    
+            // Simular el progreso de forma asíncrona
+            let progress = 0;
+            const progressInterval = setInterval(() => {
+                if (progress < 90) {
+                    progress += 10;
+                    updateProgressBar(progress);
+                }
+            }, 3000); // Actualiza la barra de progreso cada 3000ms
+    
+            try {
+                // Llama a la función Python para procesar los datos
+                const response = await window.pywebview.api.process_data_ck40n(ticket, referencias, centro);
+
+                clearInterval(progressInterval); // Detener el progreso cuando la función de Python finalice
+                
+                updateProgressBar(100); // Establecer la barra de progreso al 100%
+                setTimeout(() => {
+                    closeProgressModal(); // Cierra el modal de progreso
+                    
+                    if (response === 'OK') {
+                        openSuccessModal(); // Muestra el modal de éxito
+                    } else if (response === 'BAD') {
+                        openErrorModal(); // Muestra el modal de error
+                    }
+                }, 500); // Espera un momento antes de mostrar el modal adecuado
+                
+            } catch (error) {
+                clearInterval(progressInterval); // Detener el progreso si hay un error
+                closeProgressModal(); // Cerrar el modal de progreso si hay un error
+                alert('Error: ' + error);
+            }
+        }
+    </script>
+</body>
+</html>
